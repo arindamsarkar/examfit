@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ExamFit — exam photo & signature, exactly to spec</title>
+<meta name="description" content="Crop your exam photo, signature, thumb impression and declaration to the exact pixels and KB that IBPS, SBI, UPSC and SSC ask for. Runs in your browser, nothing is uploaded.">
+<meta name="theme-color" content="#0d1117">
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjoiRXhhbUZpdCBcdTIwMTQgZXhhbSBwaG90byAmIHNpZ25hdHVyZSB0byBzcGVjIiwic2hvcnRfbmFtZSI6IkV4YW1GaXQiLCJkZXNjcmlwdGlvbiI6IkNyb3AgeW91ciBleGFtIHBob3RvLCBzaWduYXR1cmUsIHRodW1iIGltcHJlc3Npb24gYW5kIGRlY2xhcmF0aW9uIHRvIHRoZSBleGFjdCBwaXhlbHMgYW5kIEtCIHRoYXQgSUJQUywgU0JJLCBVUFNDIGFuZCBTU0MgYXNrIGZvci4gUnVucyBvZmZsaW5lIGluIHlvdXIgYnJvd3Nlci4iLCJzdGFydF91cmwiOiIuLyIsInNjb3BlIjoiLi8iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsIm9yaWVudGF0aW9uIjoiYW55IiwiYmFja2dyb3VuZF9jb2xvciI6IiMwZDExMTciLCJ0aGVtZV9jb2xvciI6IiMwZDExMTciLCJpY29ucyI6W3sic3JjIjoiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBpYUhSMGNEb3ZMM2QzZHk1M015NXZjbWN2TWpBd01DOXpkbWNpSUhacFpYZENiM2c5SWpBZ01DQTFNVElnTlRFeUlqNEtJQ0E4WkdWbWN6NEtJQ0FnSUR4c2FXNWxZWEpIY21Ga2FXVnVkQ0JwWkQwaVp5SWdlREU5SWpBaUlIa3hQU0l3SWlCNE1qMGlNU0lnZVRJOUlqRWlQZ29nSUNBZ0lDQThjM1J2Y0NCdlptWnpaWFE5SWpBaUlITjBiM0F0WTI5c2IzSTlJaU14WWpJME16UWlMejQ4YzNSdmNDQnZabVp6WlhROUlqRWlJSE4wYjNBdFkyOXNiM0k5SWlNd1lqRXdNVGdpTHo0S0lDQWdJRHd2YkdsdVpXRnlSM0poWkdsbGJuUStDaUFnSUNBOGJHbHVaV0Z5UjNKaFpHbGxiblFnYVdROUltRWlJSGd4UFNJd0lpQjVNVDBpTUNJZ2VESTlJakFpSUhreVBTSXhJajRLSUNBZ0lDQWdQSE4wYjNBZ2IyWm1jMlYwUFNJd0lpQnpkRzl3TFdOdmJHOXlQU0lqWm1aa01qZGhJaTgrUEhOMGIzQWdiMlptYzJWMFBTSXhJaUJ6ZEc5d0xXTnZiRzl5UFNJalpqSmlOVFEwSWk4K0NpQWdJQ0E4TDJ4cGJtVmhja2R5WVdScFpXNTBQZ29nSUR3dlpHVm1jejRLSUNBOGNtVmpkQ0IzYVdSMGFEMGlOVEV5SWlCb1pXbG5hSFE5SWpVeE1pSWdjbmc5SWpFeE1pSWdabWxzYkQwaWRYSnNLQ05uS1NJdlBnb2dJRHh5WldOMElIZzlJamsySWlCNVBTSTVOaUlnZDJsa2RHZzlJak15TUNJZ2FHVnBaMmgwUFNJek1qQWlJSEo0UFNJMU5pSWdabWxzYkQwaWJtOXVaU0lnYzNSeWIydGxQU0oxY213b0kyRXBJaUJ6ZEhKdmEyVXRkMmxrZEdnOUlqRTJJaTgrQ2lBZ1BIQmhkR2dnWkQwaVRURTNOaUF6TkRSV01UWTRhREUxTWsweE56WWdNalUyYURFeE1rMHpNamdnTVRZNGRqRTNOaUlnYzNSeWIydGxQU0oxY213b0kyRXBJaUJ6ZEhKdmEyVXRkMmxrZEdnOUlqSTJJaUJ6ZEhKdmEyVXRiR2x1WldOaGNEMGljbTkxYm1RaUlHWnBiR3c5SW01dmJtVWlMejRLSUNBOFkybHlZMnhsSUdONFBTSXpPRFFpSUdONVBTSXpPRFFpSUhJOUlqUTJJaUJtYVd4c1BTSjFjbXdvSTJFcElpOCtDaUFnUEhCaGRHZ2daRDBpVFRNMk5DQXpPRFJzTVRRZ01UVWdNamN0TWpraUlITjBjbTlyWlQwaUl6RmlNVEl3TnlJZ2MzUnliMnRsTFhkcFpIUm9QU0l4TkNJZ2MzUnliMnRsTFd4cGJtVmpZWEE5SW5KdmRXNWtJaUJ6ZEhKdmEyVXRiR2x1WldwdmFXNDlJbkp2ZFc1a0lpQm1hV3hzUFNKdWIyNWxJaTgrQ2p3dmMzWm5QZ289Iiwic2l6ZXMiOiJhbnkiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCIsInB1cnBvc2UiOiJhbnkifV19">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxYjI0MzQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwYjEwMTgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZkMjdhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjJiNTQ0Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0idXJsKCNnKSIvPgogIDxyZWN0IHg9Ijk2IiB5PSI5NiIgd2lkdGg9IjMyMCIgaGVpZ2h0PSIzMjAiIHJ4PSI1NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2EpIiBzdHJva2Utd2lkdGg9IjE2Ii8+CiAgPHBhdGggZD0iTTE3NiAzNDRWMTY4aDE1Mk0xNzYgMjU2aDExMk0zMjggMTY4djE3NiIgc3Ryb2tlPSJ1cmwoI2EpIiBzdHJva2Utd2lkdGg9IjI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KICA8Y2lyY2xlIGN4PSIzODQiIGN5PSIzODQiIHI9IjQ2IiBmaWxsPSJ1cmwoI2EpIi8+CiAgPHBhdGggZD0iTTM2NCAzODRsMTQgMTUgMjctMjkiIHN0cm9rZT0iIzFiMTIwNyIgc3Ryb2tlLXdpZHRoPSIxNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIi8+Cjwvc3ZnPgo=" type="image/svg+xml">
+
+<style>
+:root{
+  --bg:#0d1117; --bg2:#111823; --card:#151d2a; --line:#243044;
+  --ink:#eef3fa; --dim:#93a2b8; --dim2:#6b7c94;
+  --accent:#f2b544; --accent2:#ffd27a; --ok:#43d19e; --bad:#ff6b6b;
+  --radius:18px; --shadow:0 18px 50px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{
+  background:
+    radial-gradient(1200px 600px at 12% -8%, rgba(242,181,68,.10), transparent 60%),
+    radial-gradient(900px 500px at 96% 0%, rgba(70,120,255,.10), transparent 55%),
+    var(--bg);
+  color:var(--ink);
+  font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali","Noto Sans Devanagari",sans-serif;
+  -webkit-font-smoothing:antialiased; padding-bottom:40px;
+}
+h1,h2,h3{margin:0;letter-spacing:-.02em}
+a{color:var(--accent2)}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px clamp(14px,4vw,40px) 8px;max-width:1240px;margin:0 auto}
+.brand{display:flex;gap:14px;align-items:center}
+.mark{width:42px;height:42px;color:var(--accent);flex:none}
+.brand h1{font-size:22px}
+.tag{margin:2px 0 0;color:var(--dim);font-size:13.5px}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--dim);padding:9px 14px;border-radius:999px;font-size:13px;cursor:pointer;transition:.18s}
+.ghost:hover{color:var(--ink);border-color:var(--dim2)}
+
+main{max-width:1240px;margin:0 auto;padding:0 clamp(14px,4vw,40px)}
+.panel{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:16px 0}
+.step{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.step span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#1a1206;font-size:12px;letter-spacing:0}
+
+.exams{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.exam{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;cursor:pointer;color:inherit;transition:.18s;overflow:hidden}
+.exam:hover{border-color:#33507a;transform:translateY(-1px)}
+.exam[aria-selected="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 10px 30px rgba(242,181,68,.12)}
+.exam .fam{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim2)}
+.exam .nm{display:block;font-weight:650;margin-top:6px;font-size:16px}
+.exam .hi{display:block;color:var(--dim);font-size:13px;margin-top:2px}
+.exam .tick{position:absolute;top:12px;right:12px;color:var(--accent);opacity:0;transition:.18s}
+.exam[aria-selected="true"] .tick{opacity:1}
+.examNote{margin:12px 2px 0;color:var(--dim);font-size:13.5px;max-width:70ch}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{background:transparent;border:1px solid var(--line);color:var(--dim);padding:9px 14px;border-radius:999px;font-size:14px;cursor:pointer;transition:.18s}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#1a1206;font-weight:600}
+.spec{margin-top:14px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--dim)}
+.spec b{color:var(--ink);font-variant-numeric:tabular-nums}
+.pill{border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12.5px}
+
+.work{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:18px;margin:16px 0}
+@media (max-width:860px){.work{grid-template-columns:1fr}}
+.stageWrap{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;min-height:380px}
+.stage{position:relative;max-width:100%;display:grid;place-items:center;border-radius:10px;overflow:hidden;background:#0a0e14;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+#stageCanvas{display:block;max-width:100%;max-height:min(62vh,560px);touch-action:none;cursor:grab}
+#stageCanvas:active{cursor:grabbing}
+.guide[hidden]{display:none}
+.guide{position:absolute;inset:8%;border:1.5px dashed rgba(242,181,68,.75);border-radius:50%/46%;pointer-events:none;display:grid;place-items:end center;padding-bottom:6px}
+.guide span{font-size:11px;color:#1a1206;background:var(--accent);padding:2px 8px;border-radius:999px;transform:translateY(50%)}
+.drop{position:absolute;inset:0;display:grid;place-items:center;gap:6px;text-align:center;background:rgba(10,14,20,.92);padding:20px;cursor:pointer;transition:.2s}
+.drop svg{width:34px;height:34px;color:var(--accent)}
+.drop strong{display:block;font-size:15px}
+.drop span{color:var(--dim);font-size:12.5px}
+.drop.hide{opacity:0;pointer-events:none}
+.hint{margin:0;color:var(--dim2);font-size:12.5px;text-align:center}
+
+.side{display:flex;flex-direction:column;gap:14px}
+.outCard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.outHead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.outLabel{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim2)}
+.badge{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--dim)}
+.badge.ok{border-color:rgba(67,209,158,.45);color:var(--ok);background:rgba(67,209,158,.08)}
+.badge.bad{border-color:rgba(255,107,107,.45);color:var(--bad);background:rgba(255,107,107,.08)}
+.outMeta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.outMeta div{background:rgba(255,255,255,.03);border-radius:12px;padding:10px}
+.outMeta b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.outMeta small{color:var(--dim2);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+#preview{width:100%;border-radius:12px;border:1px solid var(--line);background:#0a0e14;margin-bottom:12px;max-height:260px;object-fit:contain}
+.primary{width:100%;background:linear-gradient(180deg,var(--accent2),var(--accent));color:#1a1206;border:0;border-radius:12px;padding:13px;font-weight:700;font-size:15px;cursor:pointer;transition:.18s}
+.primary:disabled{opacity:.4;cursor:not-allowed}
+.primary:not(:disabled):hover{filter:brightness(1.06)}
+
+.controls{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;align-items:center;gap:12px;font-size:13.5px;color:var(--dim)}
+.row span{flex:none;min-width:96px}
+.row input[type=range]{flex:1;accent-color:var(--accent);height:22px}
+.row.check{gap:10px}
+.row.check input{accent-color:var(--accent);width:18px;height:18px}
+.rowBtns{display:flex;gap:8px}
+.rowBtns .ghost{flex:1}
+
+.basket{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.basketHead{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim2)}
+.link{background:none;border:0;color:var(--accent2);font-size:12.5px;cursor:pointer;letter-spacing:0;text-transform:none}
+.link:disabled{color:var(--dim2);cursor:not-allowed}
+#basketList{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+#basketList li{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.03)}
+#basketList li.empty{color:var(--dim2);background:none;padding:4px 0;font-size:13px}
+#basketList .kb{color:var(--dim);font-variant-numeric:tabular-nums}
+
+.rules ul{margin:0;padding-left:18px;color:var(--dim);font-size:14px;display:flex;flex-direction:column;gap:6px}
+.rules ul b{color:var(--ink)}
+.src{margin:12px 0 0;font-size:12.5px;color:var(--dim2)}
+.foot{max-width:1240px;margin:22px auto 0;padding:0 clamp(14px,4vw,40px);color:var(--dim2);font-size:12.5px}
+
+@media (max-width:560px){
+  .top{padding-top:16px}
+  .brand h1{font-size:19px}
+  .tag{font-size:12px}
+  .ghost{font-size:12px;padding:8px 11px}
+  .panel{padding:14px}
+  .exams{grid-template-columns:1fr 1fr}
+  .exam{padding:12px}
+  .outMeta b{font-size:16px}
+}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M11 27V13h12M11 20h9M27 13v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>
+    <div>
+      <h1>ExamFit</h1>
+      <p class="tag">Photo, signature, thumb, declaration — exactly to spec.</p>
+    </div>
+  </div>
+  <button class="ghost" id="privacyBtn" type="button">Nothing leaves this device</button>
+</header>
+
+<main>
+  <section class="panel" id="step1">
+    <h2 class="step"><span>1</span> Which exam are you applying for?</h2>
+    <div class="exams" id="examList" role="list"></div>
+    <p class="examNote" id="examNote"></p>
+  </section>
+
+  <section class="panel" id="step2">
+    <h2 class="step"><span>2</span> Which document?</h2>
+    <div class="tabs" id="docTabs" role="tablist"></div>
+    <div class="spec" id="specStrip"></div>
+  </section>
+
+  <section class="work" id="work">
+    <div class="stageWrap">
+      <div class="stage" id="stage">
+        <canvas id="stageCanvas"></canvas>
+        <div class="guide" id="guide" hidden><span>face fills this box</span></div>
+        <div class="drop" id="drop">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <strong>Drop your scan or photo</strong>
+          <span>or tap to choose · JPG, PNG, HEIC on most phones</span>
+          <input type="file" id="file" accept="image/*" hidden>
+        </div>
+      </div>
+      <p class="hint" id="hint">Drag to move, pinch or scroll to zoom.</p>
+    </div>
+
+    <div class="side">
+      <div class="outCard">
+        <div class="outHead">
+          <span class="outLabel">Output</span>
+          <span class="badge" id="badge">waiting for a file</span>
+        </div>
+        <div class="outMeta">
+          <div><b id="pxOut">—</b><small>pixels</small></div>
+          <div><b id="kbOut">—</b><small>KB</small></div>
+          <div><b id="kbRange">—</b><small>allowed</small></div>
+        </div>
+        <img id="preview" alt="Output preview" hidden>
+        <button class="primary" id="dlBtn" type="button" disabled>Download this file</button>
+      </div>
+
+      <div class="controls">
+        <label class="row"><span>Zoom</span><input type="range" id="zoom" min="1" max="4" step="0.01" value="1"></label>
+        <label class="row" id="cleanRow"><span>Clean paper</span><input type="range" id="clean" min="0" max="1" step="0.05" value="0"></label>
+        <label class="row" id="inkRow" hidden><span>Ink strength</span><input type="range" id="ink" min="0" max="1" step="0.05" value="0.5"></label>
+        <label class="row check" id="tripleRow" hidden><input type="checkbox" id="triple"><span>Stack three signatures (UPSC)</span></label>
+        <div class="rowBtns">
+          <button class="ghost" id="rotateBtn" type="button">Rotate 90°</button>
+          <button class="ghost" id="resetBtn" type="button">Reset</button>
+        </div>
+      </div>
+
+      <div class="basket">
+        <div class="basketHead"><span>Prepared files</span><button class="link" id="zipBtn" type="button" disabled>Download all (.zip)</button></div>
+        <ul id="basketList"><li class="empty">Nothing prepared yet.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel rules" id="rules">
+    <h2 class="step"><span>3</span> What the portal checks</h2>
+    <ul id="ruleList"></ul>
+    <p class="src">Numbers read from the official document on <b id="checkedOn"></b>. <a id="srcLink" href="#" target="_blank" rel="noopener">Open the source</a>.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>ExamFit runs entirely in your browser. No upload, no account, no server. Works offline once loaded.</p>
+</footer>
+
+<script type="module">
+/* ---- js/specs.js ---- */
+// Every number here was read off the official document on the date shown.
+// If a portal changes its rule, change the number AND the date AND the source.
+const CHECKED = "10 Dec 2026";
+
+const EXAMS = [
+  {
+    id: "ibps-po",
+    name: "IBPS PO / SBI PO",
+    hindi: "आईबीपीएस / एसबीआई पीओ",
+    family: "Bank",
+    source: "IBPS CRP PO/MT-XVI notification + IBPS photo & signature guidelines",
+    sourceUrl: "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf",
+    note: "Same specs run across IBPS PO, SBI PO, IBPS Clerk and most bank recruitment.",
+    docs: {
+      photo: { label: "Photograph", width: 200, height: 230, minKB: 20, maxKB: 50, bg: "white", faceGuide: true },
+      signature: { label: "Signature", width: 140, height: 60, minKB: 10, maxKB: 20, bg: "white", ink: true },
+      thumb: { label: "Left thumb impression", width: 240, height: 240, minKB: 20, maxKB: 50, bg: "white", ink: true, dpi: 200 },
+      declaration: { label: "Handwritten declaration", width: 800, height: 400, minKB: 50, maxKB: 100, bg: "white", ink: true, dpi: 200 }
+    }
+  },
+  {
+    id: "upsc-cse",
+    name: "UPSC CSE",
+    hindi: "यूपीएससी सिविल सेवा",
+    family: "Civil services",
+    source: "UPSC instructions for uploading photo & signature (upsconline.nic.in)",
+    sourceUrl: "https://upsconline.nic.in/caf/assets/PDF/instruction-photo-signature-upload-upsc.pdf",
+    note: "UPSC also captures a live photo in the portal and matches it to your upload.",
+    docs: {
+      photo: { label: "Photograph", width: 350, height: 450, widthRange: [350, 500], minKB: 20, maxKB: 200, bg: "white", faceGuide: true, faceCoverage: 0.75 },
+      signature: { label: "Signature (three, stacked)", width: 400, height: 500, widthRange: [350, 500], minKB: 20, maxKB: 100, bg: "white", ink: true, triple: true }
+    }
+  },
+  {
+    id: "ssc-cgl",
+    name: "SSC CGL / CHSL",
+    hindi: "एसएससी",
+    family: "Staff Selection",
+    source: "SSC CGL 2026 notice, paras 9.4-9.6 (ssc.gov.in)",
+    sourceUrl: "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf",
+    note: "SSC does not accept a photo upload at all: the portal captures a live photo. Only the signature file is uploaded.",
+    photoIsLive: true,
+    docs: {
+      signature: { label: "Signature", width: 472, height: 157, widthRange: [472, 709], minKB: 10, maxKB: 20, bg: "white", ink: true, cm: [6.0, 2.0] }
+    }
+  }
+];
+
+function examById(id) { return EXAMS.find(e => e.id === id) || EXAMS[0]; }
+
+
+/* ---- js/imaging.js ---- */
+// Image pipeline: exact-pixel crop, background clean-up, ink binarisation,
+// size-window encoding, and a dependency-free ZIP writer.
+
+async function loadImage(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    img.decoding = "async";
+    await new Promise((res, rej) => { img.onload = res; img.onerror = () => rej(new Error("That file is not an image the browser can read.")); img.src = url; });
+    return img;
+  } finally { setTimeout(() => URL.revokeObjectURL(url), 4000); }
+}
+
+// Cover-fit: image fills the target box, user pans/zooms inside it.
+function fitState(img, spec, zoom = 1) {
+  const target = spec.width / spec.height;
+  const src = img.naturalWidth / img.naturalHeight;
+  const scale = src > target ? spec.height / img.naturalHeight : spec.width / img.naturalWidth;
+  const w = img.naturalWidth * scale * zoom;
+  const h = img.naturalHeight * scale * zoom;
+  return { zoom, scale, x: (spec.width - w) / 2, y: (spec.height - h) / 2, w, h };
+}
+
+function renderCrop(img, state, spec, opts = {}) {
+  const c = document.createElement("canvas");
+  c.width = spec.width; c.height = spec.height;
+  const ctx = c.getContext("2d", { willReadFrequently: true });
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, c.width, c.height);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  if (opts.filter && opts.filter !== "none") ctx.filter = opts.filter;
+  ctx.drawImage(img, state.x, state.y, state.w, state.h);
+  if (opts.levels) applyLevels(c, opts.levels);
+  return c;
+}
+
+// Gentle tonal fix: lift the white point so scanned paper reads as paper.
+function applyLevels(canvas, strength) {
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  const d = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const p = d.data;
+  const whitePoint = 255 - Math.round(40 * strength);
+  const blackPoint = Math.round(22 * strength);
+  const lut = new Uint8ClampedArray(256);
+  for (let i = 0; i < 256; i++) {
+    lut[i] = Math.max(0, Math.min(255, Math.round(((i - blackPoint) / (whitePoint - blackPoint)) * 255)));
+  }
+  for (let i = 0; i < p.length; i += 4) { p[i] = lut[p[i]]; p[i + 1] = lut[p[i + 1]]; p[i + 2] = lut[p[i + 2]]; }
+  ctx.putImageData(d, 0, 0);
+  return canvas;
+}
+
+function otsu(gray) {
+  const hist = new Array(256).fill(0);
+  for (let i = 0; i < gray.length; i++) hist[gray[i]]++;
+  const total = gray.length;
+  let sum = 0; for (let i = 0; i < 256; i++) sum += i * hist[i];
+  let sumB = 0, wB = 0, best = 0, thr = 128;
+  for (let t = 0; t < 256; t++) {
+    wB += hist[t]; if (!wB) continue;
+    const wF = total - wB; if (!wF) break;
+    sumB += t * hist[t];
+    const mB = sumB / wB, mF = (sum - sumB) / wF;
+    const between = wB * wF * (mB - mF) * (mB - mF);
+    if (between > best) { best = between; thr = t; }
+  }
+  return thr;
+}
+
+// Ink documents: hard threshold to pure black on pure white, then trim to ink.
+function binarize(canvas, { threshold = null, trim = true, margin = 0.06 } = {}) {
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  const d = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const p = d.data;
+  const gray = new Uint8Array(canvas.width * canvas.height);
+  for (let i = 0, j = 0; i < p.length; i += 4, j++) {
+    const a = p[i + 3] / 255;
+    const v = Math.round((0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2]) * a + 255 * (1 - a));
+    gray[j] = v;
+  }
+  const t = threshold == null ? Math.max(110, Math.min(190, otsu(gray) + 12)) : threshold;
+  let minX = canvas.width, minY = canvas.height, maxX = -1, maxY = -1;
+  for (let y = 0, j = 0; y < canvas.height; y++) {
+    for (let x = 0; x < canvas.width; x++, j++) {
+      const ink = gray[j] < t;
+      const v = ink ? 0 : 255;
+      const k = j * 4; p[k] = p[k + 1] = p[k + 2] = v; p[k + 3] = 255;
+      if (ink) { if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; }
+    }
+  }
+  ctx.putImageData(d, 0, 0);
+  if (!trim || maxX < 0) return { canvas, box: { minX: 0, minY: 0, maxX: canvas.width - 1, maxY: canvas.height - 1 } };
+  const padX = Math.round((maxX - minX + 1) * margin), padY = Math.round((maxY - minY + 1) * margin);
+  const x0 = Math.max(0, minX - padX), y0 = Math.max(0, minY - padY);
+  const x1 = Math.min(canvas.width, maxX + 1 + padX), y1 = Math.min(canvas.height, maxY + 1 + padY);
+  const out = document.createElement("canvas");
+  out.width = x1 - x0; out.height = y1 - y0;
+  const octx = out.getContext("2d");
+  octx.fillStyle = "#fff"; octx.fillRect(0, 0, out.width, out.height);
+  octx.drawImage(canvas, x0, y0, out.width, out.height, 0, 0, out.width, out.height);
+  return { canvas: out, box: { minX: x0, minY: y0, maxX: x1 - 1, maxY: y1 - 1 } };
+}
+
+// Fit a trimmed signature into a spec box, centred, white background.
+function placeOnCanvas(src, w, h, { fill = 0.92 } = {}) {
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);
+  const k = Math.min((w * fill) / src.width, (h * fill) / src.height);
+  const dw = Math.max(1, Math.round(src.width * k)), dh = Math.max(1, Math.round(src.height * k));
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(src, Math.round((w - dw) / 2), Math.round((h - dh) / 2), dw, dh);
+  return c;
+}
+
+// UPSC: three signatures stacked with even gaps on one white sheet.
+function stackThree(src, w, h, gapRatio = 0.18) {
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);
+  const slot = h / (3 + gapRatio * 2);
+  const gap = slot * gapRatio;
+  const k = Math.min((w * 0.9) / src.width, slot / src.height);
+  const dw = Math.round(src.width * k), dh = Math.round(src.height * k);
+  ctx.imageSmoothingQuality = "high";
+  for (let i = 0; i < 3; i++) {
+    const top = i * (slot + gap) + (slot - dh) / 2;
+    ctx.drawImage(src, Math.round((w - dw) / 2), Math.round(top), dw, dh);
+  }
+  return c;
+}
+
+function toBlob(canvas, quality) {
+  return new Promise(res => canvas.toBlob(b => res(b), "image/jpeg", quality));
+}
+
+// Largest JPEG quality whose file still fits under the ceiling.
+async function bestUnder(canvas, maxKB) {
+  const first = await toBlob(canvas, 0.92);
+  if (first.size / 1024 <= maxKB) {
+    let top = { blob: first, kb: first.size / 1024, quality: 0.92 };
+    for (const q of [0.95, 0.97, 0.99]) {
+      const b = await toBlob(canvas, q);
+      if (b.size / 1024 <= maxKB) top = { blob: b, kb: b.size / 1024, quality: q }; else break;
+    }
+    return top;
+  }
+  let lo = 0.12, hi = 0.92, best = null;
+  for (let i = 0; i < 11; i++) {
+    const q = (lo + hi) / 2;
+    const b = await toBlob(canvas, q);
+    const kb = b.size / 1024;
+    if (kb <= maxKB) { best = { blob: b, kb, quality: q }; lo = q; } else hi = q;
+  }
+  if (best) return best;
+  for (const q of [0.1, 0.08, 0.06, 0.04, 0.02]) {
+    const b = await toBlob(canvas, q);
+    if (b.size / 1024 <= maxKB) return { blob: b, kb: b.size / 1024, quality: q };
+  }
+  return null;
+}
+
+// Land inside [minKB, maxKB]. Never returns a file above the ceiling.
+async function encodeToWindow(canvas, minKB, maxKB) {
+  let cur = await bestUnder(canvas, maxKB);
+  if (!cur) {
+    const b = await toBlob(canvas, 0.02);
+    return { blob: b, kb: b.size / 1024, quality: 0.02, under: false, over: true };
+  }
+  if (cur.kb >= minKB) return { ...cur, under: false, over: false };
+  // Under the floor: add imperceptible grain, which raises the file size
+  // without changing how the photo or signature looks.
+  for (let amp = 1; amp <= 8; amp++) {
+    const r = await bestUnder(addGrain(canvas, amp), maxKB);
+    if (!r) break;
+    cur = r;
+    if (r.kb >= minKB) return { ...r, under: false, over: false, grained: true };
+  }
+  return { ...cur, under: cur.kb < minKB, over: false };
+}
+
+function addGrain(canvas, amp) {
+  const c = document.createElement("canvas"); c.width = canvas.width; c.height = canvas.height;
+  const ctx = c.getContext("2d", { willReadFrequently: true });
+  ctx.drawImage(canvas, 0, 0);
+  const d = ctx.getImageData(0, 0, c.width, c.height); const p = d.data;
+  let seed = 7 + amp * 13;
+  for (let i = 0; i < p.length; i += 4) {
+    seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+    const n = ((seed >> 16) % (amp * 2 + 1)) - amp;
+    p[i] = Math.max(0, Math.min(255, p[i] + n));
+    p[i + 1] = Math.max(0, Math.min(255, p[i + 1] + n));
+    p[i + 2] = Math.max(0, Math.min(255, p[i + 2] + n));
+  }
+  ctx.putImageData(d, 0, 0);
+  return c;
+}
+
+async function canvasToBlob(canvas, quality = 0.92) { return toBlob(canvas, quality); }
+
+// ---- ZIP (store only, no compression) -------------------------------------
+const CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+function crc32(buf) {
+  let c = 0xffffffff;
+  for (let i = 0; i < buf.length; i++) c = CRC_TABLE[(c ^ buf[i]) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+async function makeZip(files) {
+  const enc = new TextEncoder();
+  const chunks = [], central = [];
+  let offset = 0;
+  const now = new Date();
+  const time = ((now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1)) & 0xffff;
+  const date = (((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate()) & 0xffff;
+  for (const f of files) {
+    const name = enc.encode(f.name);
+    const data = new Uint8Array(await f.blob.arrayBuffer());
+    const crc = crc32(data);
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0, true);
+    lh.setUint16(8, 0, true); lh.setUint16(10, time, true); lh.setUint16(12, date, true);
+    lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true);
+    lh.setUint16(26, name.length, true); lh.setUint16(28, 0, true);
+    chunks.push(new Uint8Array(lh.buffer), name, data);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true);
+    ch.setUint16(8, 0, true); ch.setUint16(10, 0, true); ch.setUint16(12, time, true); ch.setUint16(14, date, true);
+    ch.setUint32(16, crc, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true);
+    ch.setUint16(28, name.length, true); ch.setUint16(30, 0, true); ch.setUint16(32, 0, true);
+    ch.setUint16(34, 0, true); ch.setUint16(36, 0, true); ch.setUint32(38, 0, true); ch.setUint32(42, offset, true);
+    central.push(new Uint8Array(ch.buffer), name);
+    offset += 30 + name.length + data.length;
+  }
+  const centralSize = central.reduce((a, b) => a + b.length, 0);
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+  end.setUint32(12, centralSize, true); end.setUint32(16, offset, true); end.setUint16(20, 0, true);
+  return new Blob([...chunks, ...central, new Uint8Array(end.buffer)], { type: "application/zip" });
+}
+
+
+/* ---- js/app.js ---- */
+
+
+const $ = s => document.querySelector(s);
+const els = {
+  examList: $("#examList"), examNote: $("#examNote"), docTabs: $("#docTabs"), specStrip: $("#specStrip"),
+  stage: $("#stage"), canvas: $("#stageCanvas"), guide: $("#guide"), drop: $("#drop"), file: $("#file"),
+  badge: $("#badge"), pxOut: $("#pxOut"), kbOut: $("#kbOut"), kbRange: $("#kbRange"), preview: $("#preview"),
+  dl: $("#dlBtn"), zoom: $("#zoom"), clean: $("#clean"), cleanRow: $("#cleanRow"), ink: $("#ink"), inkRow: $("#inkRow"),
+  triple: $("#triple"), tripleRow: $("#tripleRow"), rotate: $("#rotateBtn"), reset: $("#resetBtn"),
+  zip: $("#zipBtn"), basketList: $("#basketList"), ruleList: $("#ruleList"), srcLink: $("#srcLink"),
+  checkedOn: $("#checkedOn"), hint: $("#hint")
+};
+
+const state = { exam: examById("ibps-po"), docKey: "photo", img: null, imgOriginal: null, fit: null, rot: 0, clean: 0, ink: 0.5, triple: false };
+const basket = new Map();
+let stageScale = 1, renderToken = 0, encodeTimer = null, lastResult = null;
+
+/* ---------- pickers ---------- */
+function renderExams() {
+  els.examList.innerHTML = "";
+  for (const e of EXAMS) {
+    const b = document.createElement("button");
+    b.className = "exam"; b.type = "button"; b.setAttribute("role", "listitem");
+    b.setAttribute("aria-selected", String(e.id === state.exam.id));
+    b.innerHTML = `<span class="fam">${e.family}</span><span class="nm">${e.name}</span><span class="hi">${e.hindi}</span>
+      <svg class="tick" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    b.addEventListener("click", () => {
+      if (state.exam.id === e.id) return;
+      state.exam = e;
+      if (!e.docs[state.docKey]) state.docKey = Object.keys(e.docs)[0];
+      state.img = null; state.imgOriginal = null; state.fit = null;
+      basket.clear(); lastResult = null; paintBasket();
+      renderExams(); renderTabs(); syncDoc(); resetStage();
+    });
+    els.examList.appendChild(b);
+  }
+  els.examNote.textContent = state.exam.note || "";
+  els.checkedOn.textContent = CHECKED;
+  els.srcLink.href = state.exam.sourceUrl;
+}
+
+function renderTabs() {
+  els.docTabs.innerHTML = "";
+  for (const [key, d] of Object.entries(state.exam.docs)) {
+    const b = document.createElement("button");
+    b.className = "tab"; b.type = "button"; b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", String(key === state.docKey));
+    b.textContent = d.label;
+    b.addEventListener("click", () => {
+      if (state.docKey === key) return;
+      state.docKey = key; renderTabs(); syncDoc(); resetStage();
+    });
+    els.docTabs.appendChild(b);
+  }
+}
+
+function syncDoc() {
+  const spec = state.exam.docs[state.docKey];
+  const ink = !!spec.ink;
+  els.specStrip.innerHTML = `<span class="pill"><b>${spec.width} × ${spec.height}</b> px</span>
+    <span class="pill"><b>${spec.minKB}–${spec.maxKB}</b> KB</span>
+    <span class="pill">white background</span>
+    ${spec.faceGuide ? '<span class="pill">face fills ¾ of frame</span>' : ""}
+    ${spec.triple ? '<span class="pill">three signatures, stacked</span>' : ""}
+    ${spec.cm ? `<span class="pill">${spec.cm[0]} × ${spec.cm[1]} cm</span>` : ""}`;
+  els.inkRow.hidden = !ink;
+  els.tripleRow.hidden = !spec.triple;
+  els.cleanRow.hidden = ink && !spec.faceGuide;
+  els.guide.hidden = !spec.faceGuide || !state.img;
+  els.kbRange.textContent = `${spec.minKB}–${spec.maxKB}`;
+  els.pxOut.textContent = `${spec.width}×${spec.height}`;
+  els.ruleList.innerHTML = rulesFor(state.exam, state.docKey, spec);
+  els.srcLink.href = state.exam.sourceUrl;
+}
+
+function rulesFor(exam, key, spec) {
+  const out = [];
+  if (exam.photoIsLive) out.push("<b>SSC takes the photograph itself</b> during the application: there is no photo file to upload, and a photo of an old photo is rejected.");
+  if (key === "photo") {
+    out.push(`Saved as <b>${spec.width} × ${spec.height} px</b> JPEG, between <b>${spec.minKB} and ${spec.maxKB} KB</b>.`);
+    out.push("Plain white background, face to the camera, both ears visible, no cap or glasses.");
+    if (spec.faceCoverage) out.push(`Your face must cover at least <b>${Math.round(spec.faceCoverage * 100)}%</b> of the frame, so crop tight.`);
+  }
+  if (key === "signature") {
+    out.push(`Saved as <b>${spec.width} × ${spec.height} px</b> JPEG, <b>${spec.minKB}–${spec.maxKB} KB</b>, black ink on white paper.`);
+    if (spec.triple) out.push("Three signatures, one below the other, even gaps, all in one image, not rotated.");
+    if (exam.id === "ssc-cgl") out.push("About 6.0 cm × 2.0 cm. Blurred or miniature signatures are rejected outright.");
+  }
+  if (key === "thumb") out.push(`Left thumb impression, <b>${spec.width} × ${spec.height} px</b> at 200 dpi, <b>${spec.minKB}–${spec.maxKB} KB</b>.`);
+  if (key === "declaration") out.push(`Handwritten declaration in capitals, <b>${spec.width} × ${spec.height} px</b> at 200 dpi, <b>${spec.minKB}–${spec.maxKB} KB</b>.`);
+  out.push("The file name the portal expects is used when you download.");
+  return out.map(t => `<li>${t}</li>`).join("");
+}
+
+/* ---------- stage ---------- */
+function specNow() { return state.exam.docs[state.docKey]; }
+
+function resetStage() {
+  const spec = specNow();
+  state.img = null; state.imgOriginal = null; state.fit = null; state.rot = 0;
+  els.drop.classList.remove("hide");
+  els.guide.hidden = true;
+  els.badge.textContent = "waiting for a file"; els.badge.className = "badge";
+  els.preview.hidden = true; els.kbOut.textContent = "—"; els.dl.disabled = true;
+  sizeStage(); paintStage();
+}
+
+function sizeStage() {
+  const spec = specNow();
+  const maxW = Math.min(920, els.stage.clientWidth || 600);
+  const maxH = Math.min((window.innerHeight || 800) * 0.6, 560);
+  stageScale = Math.max(0.8, Math.min(3.2, Math.min(maxW / spec.width, maxH / spec.height)));
+  const w = Math.round(spec.width * stageScale), h = Math.round(spec.height * stageScale);
+  els.canvas.width = w; els.canvas.height = h;
+  els.canvas.style.width = w + "px"; els.canvas.style.height = h + "px";
+}
+
+function paintStage() {
+  const spec = specNow();
+  const ctx = els.canvas.getContext("2d");
+  const w = els.canvas.width, h = els.canvas.height;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h);
+  if (!state.img || !state.fit) {
+    ctx.fillStyle = "#0a0e14"; ctx.fillRect(0, 0, w, h);
+    return;
+  }
+  const k = w / spec.width;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(state.img, state.fit.x * k, state.fit.y * k, state.fit.w * k, state.fit.h * k);
+}
+
+function setImage(img) {
+  state.imgOriginal = img; state.img = img;
+  state.rot = 0;
+  const spec = specNow();
+  state.fit = fitState(img, spec, 1);
+  els.drop.classList.add("hide");
+  els.guide.hidden = !spec.faceGuide;
+  els.zoom.value = "1";
+  sizeStage(); paintStage(); scheduleEncode();
+}
+
+function clampFit() {
+  const spec = specNow(), f = state.fit;
+  f.w = Math.max(spec.width * 0.5, f.w); f.h = Math.max(spec.height * 0.5, f.h);
+  f.x = Math.min(0, Math.max(spec.width - f.w, f.x));
+  f.y = Math.min(0, Math.max(spec.height - f.h, f.y));
+}
+
+function zoomTo(z) {
+  if (!state.img) return;
+  const spec = specNow(), f = state.fit;
+  const cx = (spec.width / 2 - f.x) / f.w, cy = (spec.height / 2 - f.y) / f.h;
+  const nw = spec.width * (f.w / spec.width) * (z / state.fit.zoom), nh = nw * (f.h / f.w);
+  f.zoom = z; f.w = nw; f.h = nh;
+  f.x = spec.width / 2 - cx * nw; f.y = spec.height / 2 - cy * nh;
+  clampFit(); paintStage(); scheduleEncode();
+}
+
+/* pointer: drag to pan, two fingers to pinch */
+const pointers = new Map();
+let pinchStart = null;
+els.canvas.addEventListener("pointerdown", e => {
+  if (!state.img) return;
+  els.canvas.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pointers.size === 2) {
+    const [a, b] = [...pointers.values()];
+    pinchStart = { dist: Math.hypot(a.x - b.x, a.y - b.y), zoom: state.fit.zoom };
+  }
+});
+els.canvas.addEventListener("pointermove", e => {
+  if (!state.img || !pointers.has(e.pointerId)) return;
+  const prev = pointers.get(e.pointerId);
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pointers.size === 2 && pinchStart) {
+    const [a, b] = [...pointers.values()];
+    const d = Math.hypot(a.x - b.x, a.y - b.y);
+    const z = Math.max(1, Math.min(4, pinchStart.zoom * (d / pinchStart.dist)));
+    els.zoom.value = String(z); zoomTo(z); return;
+  }
+  const rect = els.canvas.getBoundingClientRect();
+  const perCss = (els.canvas.width / rect.width) / stageScale;
+  state.fit.x += (e.clientX - prev.x) * perCss;
+  state.fit.y += (e.clientY - prev.y) * perCss;
+  clampFit(); paintStage(); scheduleEncode();
+});
+const endPointer = e => {
+  pointers.delete(e.pointerId);
+  if (pointers.size < 2) pinchStart = null;
+};
+els.canvas.addEventListener("pointerup", endPointer);
+els.canvas.addEventListener("pointercancel", endPointer);
+els.canvas.addEventListener("wheel", e => {
+  if (!state.img) return;
+  e.preventDefault();
+  const z = Math.max(1, Math.min(4, state.fit.zoom * (e.deltaY < 0 ? 1.08 : 0.93)));
+  els.zoom.value = String(z); zoomTo(z);
+}, { passive: false });
+
+/* ---------- pipeline ---------- */
+function buildOutput() {
+  const spec = specNow();
+  const base = renderCrop(state.img, state.fit, spec, { levels: state.clean > 0 ? state.clean : 0 });
+  if (!spec.ink) return base;
+  const threshold = Math.round(100 + state.ink * 90);
+  const { canvas } = binarize(base, { threshold });
+  return spec.triple && state.triple ? stackThree(canvas, spec.width, spec.height) : placeOnCanvas(canvas, spec.width, spec.height);
+}
+
+function scheduleEncode() {
+  clearTimeout(encodeTimer);
+  encodeTimer = setTimeout(runEncode, 140);
+}
+
+async function runEncode() {
+  if (!state.img) return;
+  const spec = specNow();
+  const token = ++renderToken;
+  const out = buildOutput();
+  const res = await encodeToWindow(out, spec.minKB, spec.maxKB);
+  if (token !== renderToken) return;
+  lastResult = res;
+  const kb = res.kb.toFixed(1);
+  els.kbOut.textContent = kb;
+  els.pxOut.textContent = `${spec.width}×${spec.height}`;
+  const good = res.kb >= spec.minKB && res.kb <= spec.maxKB;
+  els.badge.className = "badge " + (good ? "ok" : "bad");
+  els.badge.textContent = good ? "inside the window" : res.kb > spec.maxKB ? "too large" : "too small";
+  const url = URL.createObjectURL(res.blob);
+  if (els.preview.dataset.url) URL.revokeObjectURL(els.preview.dataset.url);
+  els.preview.dataset.url = url;
+  els.preview.src = url; els.preview.hidden = false;
+  els.dl.disabled = false;
+  const name = `${state.docKey}.jpg`;
+  basket.set(state.docKey, { blob: res.blob, kb: res.kb, name, label: spec.label, good });
+  paintBasket();
+}
+
+function paintBasket() {
+  els.basketList.innerHTML = "";
+  if (!basket.size) { els.basketList.innerHTML = '<li class="empty">Nothing prepared yet.</li>'; els.zip.disabled = true; return; }
+  for (const [k, v] of basket) {
+    const li = document.createElement("li");
+    li.innerHTML = `<span>${v.name} · ${v.label}</span><span class="kb">${v.kb.toFixed(1)} KB</span>`;
+    els.basketList.appendChild(li);
+  }
+  els.zip.disabled = basket.size < 1;
+}
+
+function download(blob, name) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+
+/* ---------- wiring ---------- */
+els.drop.addEventListener("click", () => els.file.click());
+els.file.addEventListener("change", async e => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  try { setImage(await loadImage(f)); } catch (err) { els.badge.className = "badge bad"; els.badge.textContent = err.message; }
+  els.file.value = "";
+});
+["dragover", "dragenter"].forEach(t => els.stage.addEventListener(t, e => { e.preventDefault(); }));
+els.stage.addEventListener("drop", async e => {
+  e.preventDefault();
+  const f = e.dataTransfer.files && e.dataTransfer.files[0];
+  if (!f) return;
+  try { setImage(await loadImage(f)); } catch (err) { els.badge.className = "badge bad"; els.badge.textContent = err.message; }
+});
+els.zoom.addEventListener("input", e => zoomTo(parseFloat(e.target.value)));
+els.clean.addEventListener("input", e => { state.clean = parseFloat(e.target.value); scheduleEncode(); });
+els.ink.addEventListener("input", e => { state.ink = parseFloat(e.target.value); scheduleEncode(); });
+els.triple.addEventListener("change", e => { state.triple = e.target.checked; scheduleEncode(); });
+els.rotate.addEventListener("click", () => {
+  if (!state.img) return;
+  const src = state.img;
+  const c = document.createElement("canvas");
+  c.width = src.naturalHeight || src.height; c.height = src.naturalWidth || src.width;
+  const ctx = c.getContext("2d");
+  ctx.translate(c.width, 0); ctx.rotate(Math.PI / 2); ctx.drawImage(src, 0, 0);
+  const img = new Image();
+  img.onload = () => { state.img = img; state.rot += 90; state.fit = fitState(img, specNow(), parseFloat(els.zoom.value)); clampFit(); paintStage(); scheduleEncode(); };
+  img.src = c.toDataURL("image/jpeg", 0.95);
+});
+els.reset.addEventListener("click", () => {
+  if (!state.imgOriginal) return;
+  els.zoom.value = "1";
+  state.img = state.imgOriginal; state.rot = 0;
+  state.fit = fitState(state.imgOriginal, specNow(), 1);
+  paintStage(); scheduleEncode();
+});
+els.dl.addEventListener("click", () => { if (lastResult) download(lastResult.blob, `${state.docKey}.jpg`); });
+els.zip.addEventListener("click", async () => {
+  const files = [...basket.values()].map(v => ({ name: v.name, blob: v.blob }));
+  if (!files.length) return;
+  download(await makeZip(files), `${state.exam.id}-documents.zip`);
+});
+window.addEventListener("resize", () => { if (state.img) { sizeStage(); paintStage(); } });
+
+/* ---------- boot ---------- */
+renderExams(); renderTabs(); syncDoc(); resetStage();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+
+</script>
+</body>
+</html>
