@@ -1,5 +1,5 @@
-/* Offline shell for Codecrt: one page, cached on install, network-first so updates land. */
-const CACHE = "examfit-v1";
+/* Offline shell for ExamFit: one page, cached on install, network-first so updates land. */
+const CACHE = "examfit-v2";
 const SHELL = new URL("./", self.registration.scope).href;
 
 self.addEventListener("install", (event) => {
@@ -19,7 +19,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)));
+    await Promise.all(keys.filter((k) => k.startsWith("examfit-") && k !== CACHE).map((k) => caches.delete(k)));
     await self.clients.claim();
   })());
 });

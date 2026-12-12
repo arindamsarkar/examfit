@@ -161,11 +161,11 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(14px,4vw,40px)}
       <div class="stage" id="stage">
         <canvas id="stageCanvas"></canvas>
         <div class="guide" id="guide" hidden><span>face fills this box</span></div>
-        <div class="drop" id="drop">
+        <div class="drop" id="drop" role="button" tabindex="0">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <strong>Drop your scan or photo</strong>
           <span>or tap to choose · JPG, PNG, HEIC on most phones</span>
-          <input type="file" id="file" accept="image/*" hidden>
+          <input type="file" id="file" accept="image/*" aria-label="Choose a scan or photo" hidden>
         </div>
       </div>
       <p class="hint" id="hint">Drag to move, pinch or scroll to zoom.</p>
@@ -175,7 +175,7 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(14px,4vw,40px)}
       <div class="outCard">
         <div class="outHead">
           <span class="outLabel">Output</span>
-          <span class="badge" id="badge">waiting for a file</span>
+          <span class="badge" id="badge" role="status">waiting for a file</span>
         </div>
         <div class="outMeta">
           <div><b id="pxOut">—</b><small>pixels</small></div>
@@ -535,7 +535,7 @@ const els = {
 
 const state = { exam: examById("ibps-po"), docKey: "photo", img: null, imgOriginal: null, fit: null, rot: 0, clean: 0, ink: 0.5, triple: false };
 const basket = new Map();
-let stageScale = 1, renderToken = 0, encodeTimer = null, lastResult = null;
+let stageScale = 1, renderToken = 0, encodeTimer = null, lastResult = null, loadToken = 0;
 
 /* ---------- pickers ---------- */
 function renderExams() {
@@ -618,7 +618,11 @@ function rulesFor(exam, key, spec) {
 function specNow() { return state.exam.docs[state.docKey]; }
 
 function resetStage() {
-  const spec = specNow();
+  clearTimeout(encodeTimer);
+  renderToken++;
+  loadToken++;
+  lastResult = null;
+  clearPreview();
   state.img = null; state.imgOriginal = null; state.fit = null; state.rot = 0;
   els.drop.classList.remove("hide");
   els.guide.hidden = true;
@@ -731,19 +735,47 @@ function buildOutput() {
   return spec.triple && state.triple ? stackThree(canvas, spec.width, spec.height) : placeOnCanvas(canvas, spec.width, spec.height);
 }
 
-function scheduleEncode() {
-  clearTimeout(encodeTimer);
-  encodeTimer = setTimeout(runEncode, 140);
+function clearPreview() {
+  if (els.preview.dataset.url) URL.revokeObjectURL(els.preview.dataset.url);
+  delete els.preview.dataset.url;
+  els.preview.removeAttribute("src");
+  els.preview.hidden = true;
 }
 
-async function runEncode() {
+function invalidateOutput() {
+  clearTimeout(encodeTimer);
+  renderToken++;
+  lastResult = null;
+  basket.delete(state.docKey);
+  paintBasket();
+  els.dl.disabled = true;
+  els.kbOut.textContent = "—";
+  els.badge.className = "badge";
+  clearPreview();
+}
+
+function scheduleEncode() {
   if (!state.img) return;
+  invalidateOutput();
+  els.badge.textContent = "preparing preview";
+  const token = renderToken;
+  encodeTimer = setTimeout(() => runEncode(token), 140);
+}
+
+async function runEncode(token) {
+  if (!state.img || token !== renderToken) return;
   const spec = specNow();
-  const token = ++renderToken;
-  const out = buildOutput();
-  const res = await encodeToWindow(out, spec.minKB, spec.maxKB);
+  let res;
+  try {
+    const out = buildOutput();
+    res = await encodeToWindow(out, spec.minKB, spec.maxKB);
+  } catch {
+    if (token !== renderToken) return;
+    els.badge.className = "badge bad";
+    els.badge.textContent = "could not prepare this image";
+    return;
+  }
   if (token !== renderToken) return;
-  lastResult = res;
   const kb = res.kb.toFixed(1);
   els.kbOut.textContent = kb;
   els.pxOut.textContent = `${spec.width}×${spec.height}`;
@@ -754,10 +786,13 @@ async function runEncode() {
   if (els.preview.dataset.url) URL.revokeObjectURL(els.preview.dataset.url);
   els.preview.dataset.url = url;
   els.preview.src = url; els.preview.hidden = false;
-  els.dl.disabled = false;
-  const name = `${state.docKey}.jpg`;
-  basket.set(state.docKey, { blob: res.blob, kb: res.kb, name, label: spec.label, good });
-  paintBasket();
+  if (good) {
+    lastResult = res;
+    els.dl.disabled = false;
+    const name = `${state.docKey}.jpg`;
+    basket.set(state.docKey, { blob: res.blob, kb: res.kb, name, label: spec.label });
+    paintBasket();
+  }
 }
 
 function paintBasket() {
@@ -779,19 +814,38 @@ function download(blob, name) {
 }
 
 /* ---------- wiring ---------- */
-els.drop.addEventListener("click", () => els.file.click());
-els.file.addEventListener("change", async e => {
+async function setFile(file) {
+  const token = ++loadToken;
+  invalidateOutput();
+  state.img = state.imgOriginal = state.fit = null;
+  els.guide.hidden = true;
+  els.drop.classList.remove("hide");
+  paintStage();
+  els.badge.textContent = "opening image";
+  try {
+    const img = await loadImage(file);
+    if (token === loadToken) setImage(img);
+  } catch (err) {
+    if (token !== loadToken) return;
+    els.badge.className = "badge bad";
+    els.badge.textContent = err.message;
+  }
+}
+els.drop.addEventListener("click", e => { if (e.target !== els.file) els.file.click(); });
+els.drop.addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); els.file.click(); }
+});
+els.file.addEventListener("change", e => {
   const f = e.target.files && e.target.files[0];
-  if (!f) return;
-  try { setImage(await loadImage(f)); } catch (err) { els.badge.className = "badge bad"; els.badge.textContent = err.message; }
   els.file.value = "";
+  if (f) void setFile(f);
 });
 ["dragover", "dragenter"].forEach(t => els.stage.addEventListener(t, e => { e.preventDefault(); }));
 els.stage.addEventListener("drop", async e => {
   e.preventDefault();
   const f = e.dataTransfer.files && e.dataTransfer.files[0];
   if (!f) return;
-  try { setImage(await loadImage(f)); } catch (err) { els.badge.className = "badge bad"; els.badge.textContent = err.message; }
+  void setFile(f);
 });
 els.zoom.addEventListener("input", e => zoomTo(parseFloat(e.target.value)));
 els.clean.addEventListener("input", e => { state.clean = parseFloat(e.target.value); scheduleEncode(); });
@@ -800,12 +854,18 @@ els.triple.addEventListener("change", e => { state.triple = e.target.checked; sc
 els.rotate.addEventListener("click", () => {
   if (!state.img) return;
   const src = state.img;
+  invalidateOutput();
+  els.badge.textContent = "rotating image";
   const c = document.createElement("canvas");
   c.width = src.naturalHeight || src.height; c.height = src.naturalWidth || src.width;
   const ctx = c.getContext("2d");
   ctx.translate(c.width, 0); ctx.rotate(Math.PI / 2); ctx.drawImage(src, 0, 0);
   const img = new Image();
-  img.onload = () => { state.img = img; state.rot += 90; state.fit = fitState(img, specNow(), parseFloat(els.zoom.value)); clampFit(); paintStage(); scheduleEncode(); };
+  img.onload = () => {
+    if (state.img !== src) return;
+    state.img = img; state.rot += 90; state.fit = fitState(img, specNow(), parseFloat(els.zoom.value));
+    clampFit(); paintStage(); scheduleEncode();
+  };
   img.src = c.toDataURL("image/jpeg", 0.95);
 });
 els.reset.addEventListener("click", () => {
