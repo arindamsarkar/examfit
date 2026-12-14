@@ -251,6 +251,43 @@ const EXAMS = [
     }
   },
   {
+    id: "rrb-ntpc",
+    name: "RRB NTPC (CEN 06/2026)",
+    hindi: "आरआरबी एनटीपीसी",
+    family: "Railway",
+    checked: "14 Dec 2026",
+    source: "RRB CEN No. 06/2026 (NTPC Graduate), paras 14.4-14.5.1",
+    sourceUrl: "https://rrb.indianrailways.gov.in/chandigarh/image/1791375679144CEN_06_2026_NTPC_G.pdf/examsDocuments",
+    note: "The photograph is captured live in the application (para 14.4); a picture of an old photo is rejected. Only the signature file is uploaded.",
+    photoIsLive: true,
+    docs: {
+      signature: {
+        label: "Signature", width: 140, height: 60, widthIsMin: true,
+        minKB: 30, maxKB: 49, bg: "white", ink: true, dpi: 100, cm: [3.5, 2.0]
+      }
+    }
+  },
+  {
+    id: "nta-cuet",
+    name: "NTA CUET (UG) 2026",
+    hindi: "एनटीए सीयूईटी",
+    family: "University",
+    checked: "14 Dec 2026",
+    source: "NTA CUET (UG) 2026 Information Bulletin, page 8",
+    sourceUrl: "https://www.nta.gov.in/cms/uploads/cuet_Information_Bulletin_2026_08655b0f87.pdf",
+    note: "NTA publishes only the KB window and format, no pixel size. The portal also captures a live photo, and a scanned passport photo is uploaded as well.",
+    docs: {
+      photo: {
+        label: "Photograph", width: 300, height: 400, dimsDerived: true,
+        minKB: 10, maxKB: 200, bg: "white", faceGuide: true, faceCoverage: 0.8
+      },
+      signature: {
+        label: "Signature", width: 400, height: 150, dimsDerived: true,
+        minKB: 10, maxKB: 50, bg: "white", ink: true
+      }
+    }
+  },
+  {
     id: "ssc-cgl",
     name: "SSC CGL / CHSL",
     hindi: "एसएससी",
@@ -557,7 +594,7 @@ function renderExams() {
     els.examList.appendChild(b);
   }
   els.examNote.textContent = state.exam.note || "";
-  els.checkedOn.textContent = CHECKED;
+  els.checkedOn.textContent = state.exam.checked || CHECKED;
   els.srcLink.href = state.exam.sourceUrl;
 }
 
@@ -579,12 +616,16 @@ function renderTabs() {
 function syncDoc() {
   const spec = state.exam.docs[state.docKey];
   const ink = !!spec.ink;
-  els.specStrip.innerHTML = `<span class="pill"><b>${spec.width} × ${spec.height}</b> px</span>
+  const sizePill = spec.dimsDerived
+    ? '<span class="pill">no pixel size published</span>'
+    : `<span class="pill"><b>${spec.widthIsMin ? "at least " : ""}${spec.width} × ${spec.height}</b> px</span>`;
+  els.specStrip.innerHTML = `${sizePill}
     <span class="pill"><b>${spec.minKB}–${spec.maxKB}</b> KB</span>
     <span class="pill">white background</span>
     ${spec.faceGuide ? '<span class="pill">face fills ¾ of frame</span>' : ""}
     ${spec.triple ? '<span class="pill">three signatures, stacked</span>' : ""}
-    ${spec.cm ? `<span class="pill">${spec.cm[0]} × ${spec.cm[1]} cm</span>` : ""}`;
+    ${spec.cm ? `<span class="pill">${spec.cm[0]} × ${spec.cm[1]} cm</span>` : ""}
+    ${spec.dimsDerived ? '<span class="pill">shape set by this tool</span>' : ""}`;
   els.inkRow.hidden = !ink;
   els.tripleRow.hidden = !spec.triple;
   els.cleanRow.hidden = ink && !spec.faceGuide;
@@ -597,16 +638,22 @@ function syncDoc() {
 
 function rulesFor(exam, key, spec) {
   const out = [];
-  if (exam.photoIsLive) out.push("<b>SSC takes the photograph itself</b> during the application: there is no photo file to upload, and a photo of an old photo is rejected.");
+  const dims = spec.dimsDerived
+    ? `<b>${spec.width} × ${spec.height} px</b>`
+    : `<b>${spec.widthIsMin ? "at least " : ""}${spec.width} × ${spec.height} px</b>`;
+  if (exam.photoIsLive) out.push(`<b>${exam.name} takes the photograph itself</b> during the application: there is no photo file to upload, and a photo of an old photo is rejected.`);
   if (key === "photo") {
-    out.push(`Saved as <b>${spec.width} × ${spec.height} px</b> JPEG, between <b>${spec.minKB} and ${spec.maxKB} KB</b>.`);
+    out.push(`Saved as a JPEG${spec.widthIsMin ? " of" : " at"} ${dims}, between <b>${spec.minKB} and ${spec.maxKB} KB</b>.`);
+    if (spec.dimsDerived) out.push(`The pixel size here (${spec.width} × ${spec.height}) is this tool's default shape, not a published rule: the bulletin fixes only the KB window and the format.`);
     out.push("Plain white background, face to the camera, both ears visible, no cap or glasses.");
     if (spec.faceCoverage) out.push(`Your face must cover at least <b>${Math.round(spec.faceCoverage * 100)}%</b> of the frame, so crop tight.`);
   }
   if (key === "signature") {
-    out.push(`Saved as <b>${spec.width} × ${spec.height} px</b> JPEG, <b>${spec.minKB}–${spec.maxKB} KB</b>, black ink on white paper.`);
+    out.push(`Saved as a JPEG${spec.widthIsMin ? " of" : " at"} ${dims}, <b>${spec.minKB}–${spec.maxKB} KB</b>, black ink on white paper.`);
+    if (spec.dimsDerived) out.push(`The pixel size here (${spec.width} × ${spec.height}) is this tool's default shape, not a published rule: the bulletin fixes only the KB window and the format.`);
     if (spec.triple) out.push("Three signatures, one below the other, even gaps, all in one image, not rotated.");
     if (exam.id === "ssc-cgl") out.push("About 6.0 cm × 2.0 cm. Blurred or miniature signatures are rejected outright.");
+    if (exam.id === "rrb-ntpc") out.push("Running handwriting, not block capitals. Scan at 100 dpi or better, and keep the signature inside a 35 mm × 20 mm box on white paper.");
   }
   if (key === "thumb") out.push(`Left thumb impression, <b>${spec.width} × ${spec.height} px</b> at 200 dpi, <b>${spec.minKB}–${spec.maxKB} KB</b>.`);
   if (key === "declaration") out.push(`Handwritten declaration in capitals, <b>${spec.width} × ${spec.height} px</b> at 200 dpi, <b>${spec.minKB}–${spec.maxKB} KB</b>.`);
